@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-instrument), Georgia, serif;
+  --font-ui: var(--font-outfit), "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Banner colors -> utilities: bg-ink, bg-ink-soft, text-cream, text-electric, bg-electric */
+@theme {
+  --color-ink: #020220;
+  --color-ink-soft: #14142b;
+  --color-cream: #e6e0dc;
+  --color-electric: #0a0aff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ---------- Banner ---------- */
+@layer base {
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .banner {
+    @apply relative flex min-h-screen flex-col overflow-hidden bg-ink font-ui text-cream;
+  }
+
+  .nav-link {
+    @apply inline-flex items-center gap-1 text-[17px] font-medium text-cream/80 transition-colors hover:text-white;
+  }
+
+  .btn-blue {
+    @apply inline-flex items-center rounded-full bg-electric px-7 py-4 text-[17px] font-semibold text-white transition-transform hover:-translate-y-0.5;
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center rounded-full bg-ink-soft px-7 py-5 text-[17px] font-semibold text-white transition-colors hover:bg-[#1e1e3d];
+  }
+
+  .hero-title {
+    @apply font-display text-[clamp(56px,9vw,128px)] font-normal leading-[0.92] tracking-[-0.03em];
+  }
+
+  .hero-text {
+    @apply font-display text-[clamp(20px,2.1vw,28px)] leading-[1.35] tracking-[-0.01em];
+  }
+
+  /* Halftone dot textures */
+  .halftone-wolf {
+    background-image: radial-gradient(circle, rgb(230 224 220 / 0.55) 1.6px, transparent 2px);
+    background-size: 7px 7px;
+    -webkit-mask-image: radial-gradient(ellipse 45% 55% at 38% 50%, #000 15%, transparent 72%);
+    mask-image: radial-gradient(ellipse 45% 55% at 38% 50%, #000 15%, transparent 72%);
+    opacity: 0.35;
+  }
+
+  .halftone-wave {
+    background-image: radial-gradient(circle, #1010ff 1.5px, transparent 1.9px);
+    background-size: 7px 7px;
+    -webkit-mask-image: linear-gradient(200deg, #000 15%, transparent 60%);
+    mask-image: linear-gradient(200deg, #000 15%, transparent 60%);
+    clip-path: polygon(0 62%, 35% 52%, 70% 30%, 100% 12%, 100% 100%, 0 100%);
+  }
+}
+/* Scroll-down chevrons */
+@keyframes chevron-cascade {
+  0%, 100% {
+    opacity: 0.15;
+    transform: translateY(-3px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(3px);
+  }
+}
+
+.scroll-chevron {
+  animation: chevron-cascade 1.6s ease-in-out infinite;
+}
+.scroll-chevron:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.scroll-chevron:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-chevron {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+  .banner {
+    @apply relative flex h-svh min-h-[620px] flex-col overflow-hidden bg-ink font-ui text-cream;
+  }
+
+  .hero-title {
+    @apply font-display font-normal leading-[0.92] tracking-[-0.03em];
+    font-size: clamp(44px, min(9vw, 14vh), 128px);
+  }
+
+  .hero-text {
+    @apply font-display leading-[1.35] tracking-[-0.01em];
+    font-size: clamp(18px, min(2.1vw, 3.2vh), 28px);
+  }
