@@ -127,3 +127,12 @@ body {
     @apply font-display leading-[1.35] tracking-[-0.01em];
     font-size: clamp(18px, min(2.1vw, 3.2vh), 28px);
   }
+    .hero-title {
+    @apply font-display font-normal leading-[0.95] tracking-[-0.03em];
+    font-size: clamp(38px, min(10vw, 14vh), 128px);
+  }
+
+  .hero-text {
+    @apply font-display leading-[1.35] tracking-[-0.01em];
+    font-size: clamp(17px, min(2.4vw, 3.2vh), 28px);
+  }
